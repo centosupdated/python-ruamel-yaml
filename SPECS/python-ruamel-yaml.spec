@@ -1,18 +1,22 @@
 %global pypi_name ruamel.yaml
 %global pname ruamel-yaml
-%global commit 75b1b39341d9
+%global commit af9628b0d0479c35a60efc44b8d6dff9dc95aed2
 
 
 Name:           python-%{pname}
-Version:        0.15.41
-Release:        5%{?dist}
+Version:        0.15.100
+Release:        1%{?dist}
 Summary:        YAML 1.2 loader/dumper package for Python 
 
 License:        MIT
-URL:            https://bitbucket.org/ruamel/yaml
+URL:            https://sourceforge.net/projects/ruamel-yaml/
 #Source0:        https://files.pythonhosted.org/packages/source/r/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
 # Use bitbucket sources so we can run the tests
-Source0:        https://bitbucket.org/ruamel/yaml/get/%{version}.tar.gz#/%{pname}-%{version}.tar.gz
+#Source0:        https://bitbucket.org/ruamel/yaml/get/%{version}.tar.gz#/%{pname}-%{version}.tar.gz
+# moved to sourceforge
+Source0:        https://sourceforge.net/code-snapshots/hg/r/ru/%{pname}/code/%{pname}-code-%{commit}.zip
+Source1:        bz-1951852-test.py
+
 # Works with pytest 2.7
 Patch0:         python-ruamel-yaml-pytest27.patch
 
@@ -48,7 +52,7 @@ ruamel.yaml is a YAML 1.2 loader/dumper package for Python.
 It is a derivative of Kirill Simonov’s PyYAML 3.11
 
 %prep
-%autosetup -n %{pname}-%{commit} -p1
+%autosetup -n %{pname}-code-%{commit} -p1
 rm -rf %{pypi_name}.egg-info
 
 %build
@@ -59,6 +63,7 @@ rm -rf %{pypi_name}.egg-info
 
 %check
 PYTHONPATH=$(echo build/lib.*%{python3_version}) py.test-%{python3_version} _test/test_*.py
+PYTHONPATH=$(echo build/lib.*%{python3_version}) %{__python3} %{SOURCE1}
 
 %files -n python%{python3_pkgversion}-%{pname}
 %license LICENSE
@@ -69,6 +74,10 @@ PYTHONPATH=$(echo build/lib.*%{python3_version}) py.test-%{python3_version} _tes
 %{python3_sitearch}/%{pypi_name}-%{version}-py?.?.egg-info
 
 %changelog
+* Tue Apr 20 2021 Rich Megginson <rmeggins@redhat.com> - 0.15.100-1
+- Resolves: rhbz#1951852
+  error converting lists with embedded comments
+
 * Mon Nov 23 2020 Pavel Cahyna <pcahyna@redhat.com> - 0.15.41-5
 - Rebuild after adding to RHEL buildrood and configuring CI gating
 

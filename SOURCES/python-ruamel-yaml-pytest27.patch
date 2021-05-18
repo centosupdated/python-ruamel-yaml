@@ -1,7 +1,6 @@
-diff -up ruamel-yaml-171c3653fc01/_test/test_anchor.py.pytest27 ruamel-yaml-171c3653fc01/_test/test_anchor.py
---- ruamel-yaml-171c3653fc01/_test/test_anchor.py.pytest27	2016-09-21 02:09:18.000000000 -0600
-+++ ruamel-yaml-171c3653fc01/_test/test_anchor.py	2017-01-31 15:25:09.245847125 -0700
-@@ -5,6 +5,7 @@ testing of anchors and the aliases refer
+--- ruamel-yaml-code-af9628b0d0479c35a60efc44b8d6dff9dc95aed2/_test/test_anchor.py.orig	2021-04-20 17:09:14.371877519 -0600
++++ ruamel-yaml-code-af9628b0d0479c35a60efc44b8d6dff9dc95aed2/_test/test_anchor.py	2021-04-20 17:09:45.359070044 -0600
+@@ -7,6 +7,7 @@ testing of anchors and the aliases refer
  """
  
  import pytest
@@ -9,11 +8,11 @@ diff -up ruamel-yaml-171c3653fc01/_test/test_anchor.py.pytest27 ruamel-yaml-171c
  from textwrap import dedent
  import platform
  
-@@ -231,6 +232,7 @@ class TestAnchorsAliases:
-         """)
+@@ -248,6 +249,7 @@ class TestAnchorsAliases:
+         )
  
      # this is an error in PyYAML
 +    @pytest.mark.skipif(LooseVersion(pytest.__version__) < LooseVersion("2.8"), reason="Need pytest 2.7")
      def test_reused_anchor(self):
-         yaml = '''
-         - &a
+         from ruamel.yaml.error import ReusedAnchorWarning
+ 
