@@ -5,7 +5,7 @@
 
 Name:           python-%{pname}
 Version:        0.16.6
-Release:        7%{?dist}
+Release:        7%{?dist}.1
 Summary:        YAML 1.2 loader/dumper package for Python
 
 License:        MIT
@@ -66,6 +66,10 @@ PYTHONPATH=$(echo build/lib) py.test-%{python3_version} _test/test_*.py
 %{python3_sitelib}/%{pypi_name}-%{version}-py%{python3_version}.egg-info
 
 %changelog
+* Thu Sep 30 2021 Akira TAGOH <tagoh@redhat.com> - 0.16.6-7.1
+- Add CI test.
+  Resolves: rhbz#2009152
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 0.16.6-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
